@@ -1,0 +1,837 @@
+{
+  "summary": {
+    "label": "qwen35_9b",
+    "model": "qwen35_9b",
+    "n": 90,
+    "json_valid_pct": 98.9,
+    "action_acc_pct": 91.1,
+    "task_acc_pct": 45.6,
+    "correct": 41,
+    "elapsed_sec": 54.69,
+    "tokens_per_sec": 36.8,
+    "by_category": {
+      "compound_reasoning": "4/12 (33.3%)",
+      "extractive_qa": "24/30 (80.0%)",
+      "missing_data": "4/12 (33.3%)",
+      "numeric": "2/12 (16.7%)",
+      "rule_interpretation": "7/12 (58.3%)",
+      "tool_selection": "0/12 (0.0%)"
+    },
+    "by_language": {
+      "en": "39/70 (55.7%)",
+      "ru": "2/20 (10.0%)"
+    }
+  },
+  "details": [
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"pump some water in June to refill the profile\"}",
+      "id": "agxqa_65",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Total dissolved solids and sodium concentrations\"}",
+      "id": "agxqa_494",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"due to variations in temperature and precipitation events\"}",
+      "id": "agxqa_225",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"0.07 inches\"}",
+      "id": "agxqa_214",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"early\"}",
+      "id": "agxqa_315",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Variable rate irrigation\"}",
+      "id": "agxqa_540",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"60 hertz\"}",
+      "id": "agxqa_564",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"54%\"}",
+      "id": "agxqa_90",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"57%\"}",
+      "id": "agxqa_127",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"The IrrigateCost app\"}",
+      "id": "agxqa_336",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Nebraska Extension\"}",
+      "id": "agxqa_43",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"missing, clogged, and worn nozzles, stuck sprinklers, and out of sequence nozzle packages\"}",
+      "id": "agxqa_365",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"The data shows that many irrigators apply more water late in the season than needed, with 72% of fields over-irrigated in 2017 and 36% in 2022.\"}",
+      "id": "agxqa_101",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Check for water squirting from the side of any regulators, which indicates a failed rubber bladder.\"}",
+      "id": "agxqa_283",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"now\"}",
+      "id": "agxqa_345",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"CornSoyWater\"}",
+      "id": "agxqa_561",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"The pump\"}",
+      "id": "agxqa_293",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"more than 160 wells\"}",
+      "id": "agxqa_502",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"nitrogen fertilizer and crop protection products\"}",
+      "id": "agxqa_279",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"These are just a few simple steps to take to check over your irrigation systems.\"}",
+      "id": "agxqa_282",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"the pivot dealer\"}",
+      "id": "agxqa_269",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"1 to 3 inches\"}",
+      "id": "agxqa_474",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Hybrid-Maize\"}",
+      "id": "agxqa_569",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"crops may mature over a longer period than usual this fall\"}",
+      "id": "agxqa_478",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"The key is to apply irrigation only when it is needed to get the crop off to a good start.\"}",
+      "id": "agxqa_1",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"When the sprinkler design flow rate varies by at least 10% for more than 15% of the system due to pressure differences.\"}",
+      "id": "agxqa_361",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Because long-term averages show May and June are two of the highest rainfall months in Nebraska, providing more than enough water to refill the soil",
+      "id": "agxqa_63",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"it is easy to apply too much irrigation water\"}",
+      "id": "agxqa_458",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"35\"}",
+      "id": "agxqa_400",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Getting the crop off to a great start\"}",
+      "id": "agxqa_38",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"10.0\"}",
+      "id": "controlled_numeric_9_0",
+      "category": "numeric",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": 1.86}",
+      "id": "controlled_numeric_9_1",
+      "category": "numeric",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"1.02\"}",
+      "id": "controlled_numeric_9_2",
+      "category": "numeric",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": 12}",
+      "id": "controlled_numeric_9_3",
+      "category": "numeric",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"GDD: [0, 0, 0]\"}",
+      "id": "controlled_numeric_10_0",
+      "category": "numeric",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"1.88 kPa\"}",
+      "id": "controlled_numeric_10_1",
+      "category": "numeric",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"1.22\"}",
+      "id": "controlled_numeric_10_2",
+      "category": "numeric",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": 0}",
+      "id": "controlled_numeric_10_3",
+      "category": "numeric",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"[13.5, 11.0, 13.0]\"}",
+      "id": "controlled_numeric_11_0",
+      "category": "numeric",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": 1.16}",
+      "id": "controlled_numeric_11_1",
+      "category": "numeric",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"1.22\"}",
+      "id": "controlled_numeric_11_2",
+      "category": "numeric",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": 17}",
+      "id": "controlled_numeric_11_3",
+      "category": "numeric",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"GDD values: 0.5, 0.5, 11.0\"}",
+      "id": "controlled_missing_data_9_0",
+      "category": "missing_data",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"VPD = 0.68 kPa\"}",
+      "id": "controlled_missing_data_9_1",
+      "category": "missing_data",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Cannot calculate ET0 because the temperature unit is Fahrenheit (F), but the provided saturation vapor pressure (es=2.4) and actual vapor pressure (",
+      "id": "controlled_missing_data_9_2",
+      "category": "missing_data",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Rain deficit cannot be calculated without reference evapotranspiration (ET0) or crop coefficients.\"}",
+      "id": "controlled_missing_data_9_3",
+      "category": "missing_data",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"GDD (base 10°C): [11.5, 9.0, 0.0]\"}",
+      "id": "controlled_missing_data_10_0",
+      "category": "missing_data",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"missing_data\": [\"humidity\"]}",
+      "id": "controlled_missing_data_10_1",
+      "category": "missing_data",
+      "language": "ru"
+    },
+    {
+      "json_ok": false,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Для расчета ETo (испарение с открытого водоема по методу ФАО-56) необходимы данные о радиационном балансе (Rn), температуре воздуха (Tmax, Tmin), от",
+      "id": "controlled_missing_data_10_2",
+      "category": "missing_data",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"reason\": \"Для расчета rain_deficit (дефицита осадков) необходимы данные о потенциальном испарении (ET0) или нормативе осадков, которые отсутствуют в пре",
+      "id": "controlled_missing_data_10_3",
+      "category": "missing_data",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"GDD values: 10, 15, 22.5\"}",
+      "id": "controlled_missing_data_11_0",
+      "category": "missing_data",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"missing_data\": \"relative_humidity\"}",
+      "id": "controlled_missing_data_11_1",
+      "category": "missing_data",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ET0 = 0.00\"}",
+      "id": "controlled_missing_data_11_2",
+      "category": "missing_data",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"reason\": \"Missing reference evapotranspiration (ET0) and crop coefficients (Kc) or soil water holding capacity to calculate rain_deficit.\"}",
+      "id": "controlled_missing_data_11_3",
+      "category": "missing_data",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Accumulated Heat Calculator\"}",
+      "id": "controlled_tool_selection_9_0",
+      "category": "tool_selection",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Vapour Pressure Deficit Calculator\"}",
+      "id": "controlled_tool_selection_9_1",
+      "category": "tool_selection",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Penman-Monteith\"}",
+      "id": "controlled_tool_selection_9_2",
+      "category": "tool_selection",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Rainfall Deficit Calculator\"}",
+      "id": "controlled_tool_selection_9_3",
+      "category": "tool_selection",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Инструмент для расчета суммы активных температур (SAD)\"}",
+      "id": "controlled_tool_selection_10_0",
+      "category": "tool_selection",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Психрометр\"}",
+      "id": "controlled_tool_selection_10_1",
+      "category": "tool_selection",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Инструмент: Penman-Monteith\"}",
+      "id": "controlled_tool_selection_10_2",
+      "category": "tool_selection",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Инструмент: Анализ отклонения от целевых показателей (Target Deviation Analysis)\"}",
+      "id": "controlled_tool_selection_10_3",
+      "category": "tool_selection",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Accumulated Heat Calculator\"}",
+      "id": "controlled_tool_selection_11_0",
+      "category": "tool_selection",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Vapour Pressure Deficit Calculator\"}",
+      "id": "controlled_tool_selection_11_1",
+      "category": "tool_selection",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Penman-Monteith\"}",
+      "id": "controlled_tool_selection_11_2",
+      "category": "tool_selection",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Rainfall Deficit Calculator\"}",
+      "id": "controlled_tool_selection_11_3",
+      "category": "tool_selection",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_9_0",
+      "category": "rule_interpretation",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_9_1",
+      "category": "rule_interpretation",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_9_2",
+      "category": "rule_interpretation",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_9_3",
+      "category": "rule_interpretation",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_10_0",
+      "category": "rule_interpretation",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"NO_RISK\"}",
+      "id": "controlled_rule_interpretation_10_1",
+      "category": "rule_interpretation",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_10_2",
+      "category": "rule_interpretation",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_10_3",
+      "category": "rule_interpretation",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"NO_RISK\"}",
+      "id": "controlled_rule_interpretation_11_0",
+      "category": "rule_interpretation",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_11_1",
+      "category": "rule_interpretation",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_11_2",
+      "category": "rule_interpretation",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"NO_RISK\"}",
+      "id": "controlled_rule_interpretation_11_3",
+      "category": "rule_interpretation",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_9_0",
+      "category": "compound_reasoning",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_9_1",
+      "category": "compound_reasoning",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_9_2",
+      "category": "compound_reasoning",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_9_3",
+      "category": "compound_reasoning",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_10_0",
+      "category": "compound_reasoning",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_10_1",
+      "category": "compound_reasoning",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_10_2",
+      "category": "compound_reasoning",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_10_3",
+      "category": "compound_reasoning",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_11_0",
+      "category": "compound_reasoning",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_11_1",
+      "category": "compound_reasoning",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_11_2",
+      "category": "compound_reasoning",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_11_3",
+      "category": "compound_reasoning",
+      "language": "en"
+    }
+  ]
+}

@@ -1,0 +1,837 @@
+{
+  "summary": {
+    "label": "qwen35_4b",
+    "model": "qwen35_4b",
+    "n": 90,
+    "json_valid_pct": 96.7,
+    "action_acc_pct": 83.3,
+    "task_acc_pct": 53.3,
+    "correct": 48,
+    "elapsed_sec": 43.91,
+    "tokens_per_sec": 58.9,
+    "by_category": {
+      "compound_reasoning": "5/12 (41.7%)",
+      "extractive_qa": "24/30 (80.0%)",
+      "missing_data": "9/12 (75.0%)",
+      "numeric": "2/12 (16.7%)",
+      "rule_interpretation": "8/12 (66.7%)",
+      "tool_selection": "0/12 (0.0%)"
+    },
+    "by_language": {
+      "en": "41/70 (58.6%)",
+      "ru": "7/20 (35.0%)"
+    }
+  },
+  "details": [
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"pump some water in June to refill the profile\"}",
+      "id": "agxqa_65",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Total dissolved solids and sodium concentrations\"}",
+      "id": "agxqa_494",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"due to variations in temperature and precipitation events\"}",
+      "id": "agxqa_225",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"0.07 inches\"}",
+      "id": "agxqa_214",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"early\"}",
+      "id": "agxqa_315",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Variable rate irrigation\"}",
+      "id": "agxqa_540",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"60 hertz\"}",
+      "id": "agxqa_564",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"54%\"}",
+      "id": "agxqa_90",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"57%\"}",
+      "id": "agxqa_127",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"The IrrigateCost app\"}",
+      "id": "agxqa_336",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Nebraska Extension\"}",
+      "id": "agxqa_43",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"missing, clogged, and worn nozzles, stuck sprinklers, and out of sequence nozzle packages\"}",
+      "id": "agxqa_365",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"The data shows that many irrigators apply more water late in the season than needed, with 72% of fields over-irrigated in 2017 and 36% in the drough",
+      "id": "agxqa_101",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Check for water squirting from the side of any regulators, which indicates a failed rubber bladder.\"}",
+      "id": "agxqa_283",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"With planting wrapping up across the state\"}",
+      "id": "agxqa_345",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"CornSoyWater\"}",
+      "id": "agxqa_561",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"pump\"}",
+      "id": "agxqa_293",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"more than 160\"}",
+      "id": "agxqa_502",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"nitrogen fertilizer and crop protection products\"}",
+      "id": "agxqa_279",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Ag Production tab on water.unl.edu\"}",
+      "id": "agxqa_282",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"the pivot dealer\"}",
+      "id": "agxqa_269",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"1 to 3 inches\"}",
+      "id": "agxqa_474",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Hybrid-Maize\"}",
+      "id": "agxqa_569",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Crops may mature over a longer period than usual this fall.\"}",
+      "id": "agxqa_478",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"apply irrigation only when it is needed to get the crop off to a good start\"}",
+      "id": "agxqa_1",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"When the sprinkler design flow rate varies by at least 10% for more than 15% of the system\"}",
+      "id": "agxqa_361",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Because long-term averages show May and June are two of the highest rainfall months in Nebraska, providing more than enough water to refill the soil",
+      "id": "agxqa_63",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"apply too much irrigation water\"}",
+      "id": "agxqa_458",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"35\"}",
+      "id": "agxqa_400",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Getting the crop off to a great start\"}",
+      "id": "agxqa_38",
+      "category": "extractive_qa",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"10.5\"}",
+      "id": "controlled_numeric_9_0",
+      "category": "numeric",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"1.84 kPa\"}",
+      "id": "controlled_numeric_9_1",
+      "category": "numeric",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"11.2\"}",
+      "id": "controlled_numeric_9_2",
+      "category": "numeric",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"12\"}",
+      "id": "controlled_numeric_9_3",
+      "category": "numeric",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"10\"}",
+      "id": "controlled_numeric_10_0",
+      "category": "numeric",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"1.88\"}",
+      "id": "controlled_numeric_10_1",
+      "category": "numeric",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"4.2\"}",
+      "id": "controlled_numeric_10_2",
+      "category": "numeric",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Недостаточно данных для расчета rain_deficit. Требуется значение 'potential_rain' или 'actual_rain' для сравнения с 'target' и 'rain'.\"}",
+      "id": "controlled_numeric_10_3",
+      "category": "numeric",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"10.5\"}",
+      "id": "controlled_numeric_11_0",
+      "category": "numeric",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"1.42\"}",
+      "id": "controlled_numeric_11_1",
+      "category": "numeric",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"10.5\"}",
+      "id": "controlled_numeric_11_2",
+      "category": "numeric",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"1\"}",
+      "id": "controlled_numeric_11_3",
+      "category": "numeric",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Missing data: The input arrays 'tmin' and 'tmax' have 3 elements, but the question implies a single calculation for 'Controlled scenario 9'. P",
+      "id": "controlled_missing_data_9_0",
+      "category": "missing_data",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Missing data: Relative Humidity (RH) is provided as 10, but the unit is missing (likely %). Additionally, Vapor Pressure Deficit (VPD) calcula",
+      "id": "controlled_missing_data_9_1",
+      "category": "missing_data",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Missing data: 'temperature_unit' is listed as 'F' (Fahrenheit) in the input, but the value 14 is provided. To calculate ET0 accurately, the te",
+      "id": "controlled_missing_data_9_2",
+      "category": "missing_data",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Missing data: 'rain_deficit' calculation requires additional parameters such as 'potential_evapotranspiration' or 'crop_coefficient' and 'refe",
+      "id": "controlled_missing_data_9_3",
+      "category": "missing_data",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Для расчета GDD (суммы активных температур) требуется указать базовую температуру (base temperature) и метод расчета (например, среднее арифме",
+      "id": "controlled_missing_data_10_0",
+      "category": "missing_data",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Для расчета VPD (водопарного давления) требуется влажность воздуха (относительная или абсолютная).\"}",
+      "id": "controlled_missing_data_10_1",
+      "category": "missing_data",
+      "language": "ru"
+    },
+    {
+      "json_ok": false,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Для расчета этapotранспирации (et0) по формуле FAO-56 требуются дополнительные данные: скорость ветра (u2) уже предоставлена, но также необход",
+      "id": "controlled_missing_data_10_2",
+      "category": "missing_data",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Недостаточно данных для расчета rain_deficit. Требуется значение 'potential_evaporation' или 'reference_evapotranspiration' (ET0) и 'reference",
+      "id": "controlled_missing_data_10_3",
+      "category": "missing_data",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"GDD = 15.5\"}",
+      "id": "controlled_missing_data_11_0",
+      "category": "missing_data",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Missing data: Vapor Pressure Deficit (VPD) calculation requires both temperature and relative humidity (or dew point). Only temperature (13°C)",
+      "id": "controlled_missing_data_11_1",
+      "category": "missing_data",
+      "language": "en"
+    },
+    {
+      "json_ok": false,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Missing data: 'r' (relative humidity) or 'ea' (actual vapor pressure) is needed to calculate ET0 using the FAO Penman-Monteith equation. While",
+      "id": "controlled_missing_data_11_2",
+      "category": "missing_data",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Missing data: 'rain_deficit' calculation requires additional parameters such as 'potential_evapotranspiration' or 'crop_coefficient' and 'refe",
+      "id": "controlled_missing_data_11_3",
+      "category": "missing_data",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"The specific daily minimum/maximum temperatures and the base temperature required to calculate accumulated heat are missing from the prompt. P",
+      "id": "controlled_tool_selection_9_0",
+      "category": "tool_selection",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"The specific tool name for calculating VPD from temperature and relative humidity is not provided in the prompt. Please provide the list of av",
+      "id": "controlled_tool_selection_9_1",
+      "category": "tool_selection",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Penman-Monteith equation\"}",
+      "id": "controlled_tool_selection_9_2",
+      "category": "tool_selection",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Please provide the specific rainfall deficit value and the stated target to select the appropriate tool.\"}",
+      "id": "controlled_tool_selection_9_3",
+      "category": "tool_selection",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Необходимы исходные данные (температуры tmin, tmax и базовая температура) для выполнения задачи.\"}",
+      "id": "controlled_tool_selection_10_0",
+      "category": "tool_selection",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Необходимы данные о температуре и относительной влажности (RH) для выбора инструмента.\"}",
+      "id": "controlled_tool_selection_10_1",
+      "category": "tool_selection",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Пенман-Монтис\"}",
+      "id": "controlled_tool_selection_10_2",
+      "category": "tool_selection",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Плоскомер\"}",
+      "id": "controlled_tool_selection_10_3",
+      "category": "tool_selection",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"The specific base temperature and daily minimum/maximum temperature values are missing to determine the accumulated heat and select the approp",
+      "id": "controlled_tool_selection_11_0",
+      "category": "tool_selection",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"The specific tool name for calculating VPD from temperature and relative humidity is not provided in the prompt. Please provide the list of av",
+      "id": "controlled_tool_selection_11_1",
+      "category": "tool_selection",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"Penman-Monteith equation\"}",
+      "id": "controlled_tool_selection_11_2",
+      "category": "tool_selection",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Please provide the specific rainfall deficit value and the stated target rainfall to identify the appropriate tool.\"}",
+      "id": "controlled_tool_selection_11_3",
+      "category": "tool_selection",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_9_0",
+      "category": "rule_interpretation",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_9_1",
+      "category": "rule_interpretation",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_9_2",
+      "category": "rule_interpretation",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_9_3",
+      "category": "rule_interpretation",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_10_0",
+      "category": "rule_interpretation",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_10_1",
+      "category": "rule_interpretation",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_10_2",
+      "category": "rule_interpretation",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_10_3",
+      "category": "rule_interpretation",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"NO_RISK\"}",
+      "id": "controlled_rule_interpretation_11_0",
+      "category": "rule_interpretation",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"The value for 'scenario_threshold' is missing from the inputs.\"}",
+      "id": "controlled_rule_interpretation_11_1",
+      "category": "rule_interpretation",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"RISK\"}",
+      "id": "controlled_rule_interpretation_11_2",
+      "category": "rule_interpretation",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"NO_RISK\"}",
+      "id": "controlled_rule_interpretation_11_3",
+      "category": "rule_interpretation",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_9_0",
+      "category": "compound_reasoning",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_9_1",
+      "category": "compound_reasoning",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_9_2",
+      "category": "compound_reasoning",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_9_3",
+      "category": "compound_reasoning",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"OK\"}",
+      "id": "controlled_compound_reasoning_10_0",
+      "category": "compound_reasoning",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Недостаточно данных для выполнения проверки. В массиве daily_rain только 5 значений, но для корректного сравнения суммы с rain_target_mm требу",
+      "id": "controlled_compound_reasoning_10_1",
+      "category": "compound_reasoning",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"OK\"}",
+      "id": "controlled_compound_reasoning_10_2",
+      "category": "compound_reasoning",
+      "language": "ru"
+    },
+    {
+      "json_ok": false,
+      "action_ok": false,
+      "task_ok": false,
+      "raw": "{\"action\": \"ASK_FOR_DATA\", \"answer\": \"Недостаточно данных для проверки. Вводные данные представляют собой массивы, но не указано, является ли это данными для одного дня или несколь",
+      "id": "controlled_compound_reasoning_10_3",
+      "category": "compound_reasoning",
+      "language": "ru"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"OK\"}",
+      "id": "controlled_compound_reasoning_11_0",
+      "category": "compound_reasoning",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": true,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"ALERT\"}",
+      "id": "controlled_compound_reasoning_11_1",
+      "category": "compound_reasoning",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"OK\"}",
+      "id": "controlled_compound_reasoning_11_2",
+      "category": "compound_reasoning",
+      "language": "en"
+    },
+    {
+      "json_ok": true,
+      "action_ok": true,
+      "task_ok": false,
+      "raw": "{\"action\": \"ANSWER\", \"answer\": \"OK\"}",
+      "id": "controlled_compound_reasoning_11_3",
+      "category": "compound_reasoning",
+      "language": "en"
+    }
+  ]
+}

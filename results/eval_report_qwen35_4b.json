@@ -1,0 +1,93 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "pytorch": "2.14.0+cu130",
+  "splits": {
+    "train": 180,
+    "dev": 90,
+    "test": 90
+  },
+  "lora_config": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": "all-linear",
+    "dtype": "bfloat16",
+    "epochs": 3,
+    "lr": 0.0002
+  },
+  "trainable_params": 32464896,
+  "total_params": 4238216192,
+  "trainable_pct": 0.77,
+  "init_dev_loss": 0.442,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.1811,
+      "dev_loss": 0.1447
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1037,
+      "dev_loss": 0.1412
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0941,
+      "dev_loss": 0.1393
+    }
+  ],
+  "train_sec": 368.4,
+  "peak_vram_mb": 10785.0,
+  "adapter_mb": 123.91,
+  "baseline_test": {
+    "n": 90,
+    "json_valid_pct": 91.1,
+    "action_acc_pct": 78.9,
+    "task_acc_pct": 48.9,
+    "correct": 44,
+    "elapsed_sec": 54.46,
+    "tokens_per_sec": 46.3,
+    "by_category": {
+      "compound_reasoning": "5/12 (41.7%)",
+      "extractive_qa": "24/30 (80.0%)",
+      "missing_data": "5/12 (41.7%)",
+      "numeric": "2/12 (16.7%)",
+      "rule_interpretation": "8/12 (66.7%)",
+      "tool_selection": "0/12 (0.0%)"
+    },
+    "by_language": {
+      "en": "38/70 (54.3%)",
+      "ru": "6/20 (30.0%)"
+    }
+  },
+  "lora_test": {
+    "n": 90,
+    "json_valid_pct": 100.0,
+    "action_acc_pct": 100.0,
+    "task_acc_pct": 84.4,
+    "correct": 76,
+    "elapsed_sec": 33.26,
+    "tokens_per_sec": 50.1,
+    "by_category": {
+      "compound_reasoning": "8/12 (66.7%)",
+      "extractive_qa": "30/30 (100.0%)",
+      "missing_data": "12/12 (100.0%)",
+      "numeric": "2/12 (16.7%)",
+      "rule_interpretation": "12/12 (100.0%)",
+      "tool_selection": "12/12 (100.0%)"
+    },
+    "by_language": {
+      "en": "60/70 (85.7%)",
+      "ru": "16/20 (80.0%)"
+    }
+  },
+  "delta_task_acc_pp": 35.5,
+  "mcnemar": {
+    "both_ok": 41,
+    "base_only": 3,
+    "lora_only": 35,
+    "both_fail": 11,
+    "exact_p_value": 0.0
+  }
+}
