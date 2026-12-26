@@ -8,6 +8,9 @@ Reproducible **post-training study (CE-SFT vs DFT-SFT vs Clamped-DFT vs Dr. GRPO
 
 Every experiment (20 runs, 1,860 per-sample traces, 4 training curves) is logged in a structured SQLite experiment ledger (`exp_logger.py`).
 
+- **HuggingFace LoRA Adapter (123.9 MB BF16):** [Apartman/qwen35-4b-agro-route-lora](https://huggingface.co/Apartman/qwen35-4b-agro-route-lora)
+- **Technical Write-up (DEV.to):** [Why Pure DFT Collapsed on Structured JSON (and How a 1-Line Clamp + Tool Router Hit 99.3% OOD on Qwen3.5-4B)](https://dev.to/apartman36/why-pure-dft-collapsed-on-structured-json-and-how-a-1-line-clamp-tool-router-hit-993-ood-on-3e76)
+
 ![Benchmark Comparison](assets/benchmark_comparison.svg)
 
 ## Headline Results (20 Runs)

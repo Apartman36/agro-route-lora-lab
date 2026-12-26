@@ -10,7 +10,7 @@ from pathlib import Path
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--adapter-dir", required=True, help="Local adapter directory (adapter_model.safetensors, adapter_config.json)")
-    ap.add_argument("--repo-id", default="Apartman36/qwen35-4b-agro-route-lora")
+    ap.add_argument("--repo-id", default="Apartman/qwen35-4b-agro-route-lora")
     ap.add_argument("--model-card", default="MODEL_CARD.md")
     ap.add_argument("--token", default=os.environ.get("HF_TOKEN"))
     args = ap.parse_args()

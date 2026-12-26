@@ -44,7 +44,7 @@ from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 base_id = "Qwen/Qwen3.5-4B"
-adapter_id = "Apartman36/qwen35-4b-agro-route-lora"
+adapter_id = "Apartman/qwen35-4b-agro-route-lora"
 
 tok = AutoTokenizer.from_pretrained(base_id)
 base = AutoModelForCausalLM.from_pretrained(base_id, dtype=torch.bfloat16, device_map="auto")
