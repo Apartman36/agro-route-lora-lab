@@ -32,6 +32,9 @@ dev = [
 line-length = 120
 target-version = "py310"
 
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

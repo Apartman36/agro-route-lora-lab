@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Deterministic, unit-explicit agricultural calculators (FAO-56 eqs. 6, 11, 13)
 plus compound heat+rain threshold evaluator.

@@ -1,15 +1,14 @@
-#!/usr/bin/env python3
 """
 SQLite Experiment Ledger for Agro Route LoRA Lab.
 Records every training/evaluation run, epoch loss curve, and per-sample prediction/tool trace.
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import json
+from pathlib import Path
 import re
 import sqlite3
-from datetime import datetime, timezone
-from pathlib import Path
 from typing import Any
 
 
