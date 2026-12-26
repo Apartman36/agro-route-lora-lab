@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agro-route-lora-lab"
+version = "0.2.0"
+description = "Reproducible BF16 LoRA (CE vs DFT) + deterministic tool-calling router benchmark for bilingual EN/RU agricultural reasoning on consumer GPU."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Antonii Sarychev", email = "65243790+Apartman36@users.noreply.github.com"}
+]
+dependencies = []
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.5",
+    "transformers>=4.50",
+    "peft>=0.15",
+    "accelerate>=1.0",
+    "safetensors>=0.4",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "matplotlib>=3.8",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

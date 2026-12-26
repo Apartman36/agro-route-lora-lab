@@ -1,0 +1,48 @@
+# Reproducible BF16 LoRA config for Qwen/Qwen3.5-4B on RTX 5060 Ti 16 GB VRAM
+model:
+  base_model_id: "Qwen/Qwen3.5-4B"
+  dtype: "bfloat16"
+  gradient_checkpointing: true
+  use_cache: false
+  quantization: "none"  # BF16 LoRA preferred over 4-bit QLoRA on Qwen3.5 hybrid DeltaNet
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+  target_modules: "all-linear"
+  exclude_modules: ["visual", "vision_tower", "merger"]
+  # Verified: 496/496 LoRA tensors in language layers, 0 in vision layers
+  # 32,464,896 / 4,238,216,192 = 0.77% trainable parameters
+
+training:
+  seed: 42
+  epochs: 3
+  micro_batch_size: 1
+  gradient_accumulation_steps: 8
+  effective_batch_size: 8
+  learning_rate: 2.0e-4
+  lr_scheduler: "cosine"
+  eta_min: 1.0e-5
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  max_seq_length: 768
+  completion_only_loss: true
+  loss_variants:
+    - "ce"   # Standard completion-only cross-entropy SFT
+    - "dft"  # Dynamic Fine-Tuning (arXiv:2508.05629): stop_grad(p_t) * CE_t
+
+evaluation:
+  decoding: "greedy"
+  do_sample: false
+  enable_thinking: false
+  max_new_tokens: 64
+  splits:
+    - "test_90"   # Strictly held-out in-distribution split (n=90: 70 EN, 20 RU)
+    - "ood_150"   # External out-of-distribution holdout (n=150: 75 EN, 75 RU)
+  tool_router:
+    enabled: true
+    mode: "2-step-non-oracular"
+    tools: ["gdd", "vpd", "et0", "rain_deficit", "heat_rain_alert"]

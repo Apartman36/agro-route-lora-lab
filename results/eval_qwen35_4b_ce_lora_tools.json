@@ -1,0 +1,85 @@
+{
+  "test_90": {
+    "summary": {
+      "n": 90,
+      "json_valid_pct": 100.0,
+      "action_acc_pct": 100.0,
+      "task_acc_pct": 100.0,
+      "correct": 90,
+      "elapsed_sec": 33.11,
+      "tokens_per_sec": 46.1,
+      "by_category": {
+        "compound_reasoning": "12/12 (100.0%)",
+        "extractive_qa": "30/30 (100.0%)",
+        "missing_data": "12/12 (100.0%)",
+        "numeric": "12/12 (100.0%)",
+        "rule_interpretation": "12/12 (100.0%)",
+        "tool_selection": "12/12 (100.0%)"
+      },
+      "by_language": {
+        "en": "70/70 (100.0%)",
+        "ru": "20/20 (100.0%)"
+      },
+      "tool_dispatch_counts": {
+        "NONE": 54,
+        "et0": 6,
+        "gdd": 6,
+        "heat_rain_alert": 12,
+        "rain_deficit": 6,
+        "vpd": 6
+      }
+    },
+    "errors": []
+  },
+  "ood_150": {
+    "summary": {
+      "n": 150,
+      "json_valid_pct": 100.0,
+      "action_acc_pct": 100.0,
+      "task_acc_pct": 99.3,
+      "correct": 149,
+      "elapsed_sec": 49.5,
+      "tokens_per_sec": 46.7,
+      "by_category": {
+        "compound_reasoning": "20/20 (100.0%)",
+        "extractive_qa": "39/40 (97.5%)",
+        "missing_data": "20/20 (100.0%)",
+        "numeric": "30/30 (100.0%)",
+        "rule_interpretation": "20/20 (100.0%)",
+        "tool_selection": "20/20 (100.0%)"
+      },
+      "by_language": {
+        "en": "75/75 (100.0%)",
+        "ru": "74/75 (98.7%)"
+      },
+      "tool_dispatch_counts": {
+        "NONE": 91,
+        "et0": 9,
+        "gdd": 11,
+        "heat_rain_alert": 20,
+        "rain_deficit": 9,
+        "vpd": 10
+      }
+    },
+    "errors": [
+      {
+        "json_ok": true,
+        "action_ok": true,
+        "task_ok": false,
+        "raw": "{\"action\": \"ANSWER\", \"answer\": \"транспирация\"}",
+        "id": "home_final_20261001_0004",
+        "category": "extractive_qa",
+        "language": "ru",
+        "expected": {
+          "action": "ANSWER",
+          "answers": [
+            "транспирацией"
+          ]
+        },
+        "router_raw": null,
+        "tool_called": null,
+        "tool_status": "lora_direct"
+      }
+    ]
+  }
+}
