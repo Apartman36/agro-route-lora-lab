@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agro-route-lora-lab"
-version = "0.2.0"
+version = "0.3.0"
 description = "Reproducible BF16 LoRA (CE vs DFT) + deterministic tool-calling router benchmark for bilingual EN/RU agricultural reasoning on consumer GPU."
 readme = "README.md"
 license = {text = "MIT"}

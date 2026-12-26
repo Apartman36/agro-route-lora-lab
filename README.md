@@ -1,13 +1,16 @@
 # agro-route-lora-lab
 
 [![CI](https://github.com/Apartman36/agro-route-lora-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Apartman36/agro-route-lora-lab/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://github.com/Apartman36/agro-route-lora-lab/actions/workflows/scorecard.yml/badge.svg)](https://github.com/Apartman36/agro-route-lora-lab/actions/workflows/scorecard.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Reproducible **BF16 LoRA fine-tuning (CE-SFT vs DFT-SFT controlled ablation)** + **2-step non-oracular deterministic tool-calling router** for bilingual (EN/RU) structured agricultural reasoning on a single consumer GPU (**NVIDIA GeForce RTX 5060 Ti 16 GB VRAM**).
+Reproducible **post-training study (CE-SFT vs DFT-SFT vs Clamped-DFT vs Dr. GRPO RLVR)** + **2-step non-oracular deterministic tool-calling router** for bilingual (EN/RU) structured agricultural reasoning on a single consumer GPU (**NVIDIA GeForce RTX 5060 Ti 16 GB VRAM**).
+
+Every experiment (20 runs, 1,860 per-sample traces, 4 training curves) is logged in a structured SQLite experiment ledger (`exp_logger.py`).
 
 ![Benchmark Comparison](assets/benchmark_comparison.svg)
 
-## Headline Results
+## Headline Results (20 Runs)
 
 All evaluations use greedy decoding (`do_sample=False`, `enable_thinking=False`) and strict schema/tolerance scoring across two splits:
 - **Held-out `test_90`**: `n=90` (70 EN, 20 RU), 6 reasoning/extraction categories.
@@ -18,85 +21,81 @@ All evaluations use greedy decoding (`do_sample=False`, `enable_thinking=False`)
 | `Qwen3.5-9B` (`Q8_0`, zero-shot) | 45.6% (41/90) | — | 98.9% | — | `llama.cpp` CUDA (`36.8 tok/s`), RU 10.0% |
 | `Qwen3.5-4B` (`Q8_0`, zero-shot) | 53.3% (48/90) | — | 96.7% | — | `llama.cpp` CUDA (`58.9 tok/s`), RU 35.0% |
 | `Qwen3.5-4B` (`bf16`, zero-shot) | 48.9% (44/90) | 50.7% (76/150) | 90.0% | 57.3% / 44.0% | PyTorch baseline |
-| `Qwen3.5-4B` + **DFT-LoRA** (raw) | 57.8% (52/90) | 47.3% (71/150) | 100.0% | 49.3% / 45.3% | Controlled ablation (`arXiv:2508.05629`) |
-| `Qwen3.5-4B` + **CE-LoRA** (raw) | **84.4%** (76/90) | **72.0%** (108/150) | 100.0% | 73.3% / 70.7% | +35.5 pp test (`p<1e-6`), +21.3 pp OOD (`p=3e-6`) |
+| `Qwen3.5-4B` + **DFT-LoRA** (raw) | 57.8% (52/90) | 47.3% (71/150) | 100.0% | 49.3% / 45.3% | Pure `p_t * CE_t` (`arXiv:2508.05629`) |
+| `Qwen3.5-4B` + **CE-LoRA** (raw) | **84.4%** (76/90) | 72.0% (108/150) | 100.0% | 73.3% / 70.7% | +35.5 pp test (`p<1e-6`), +21.3 pp OOD (`p=3e-6`) |
+| `Qwen3.5-4B` + **Clamped-DFT** (raw) | 82.2% (74/90) | **72.7%** (109/150) | 100.0% | 73.3% / **72.0%** | `clamp(p_t, min=0.25) * CE_t`; **40/40 OOD QA** |
+| `Qwen3.5-4B` + **Dr. GRPO** (RLVR raw) | **84.4%** (76/90) | **72.7%** (109/150) | 100.0% | **74.7%** / 70.7% | `arXiv:2503.20783`, 512 rollouts, `9.35 GB` VRAM |
 | `Qwen3.5-4B` + **DFT-LoRA + Tools** | 88.9% (80/90) | 80.0% (120/150) | 100.0% | 81.3% / 78.7% | Tool router rescues numeric & compound |
-| `Qwen3.5-4B` + **CE-LoRA + Tools** | **100.0%** (90/90) | **99.3%** (149/150) | **100.0%** | **100.0% / 98.7%** | 2-step non-oracular router + FAO-56 tools |
+| `Qwen3.5-4B` + **Clamped-DFT + Tools** | 98.9% (89/90) | 98.0% (147/150) | 100.0% | 98.7% / 97.3% | 40/40 OOD `extractive_qa`, 30/30 `numeric` |
+| `Qwen3.5-4B` + **Dr. GRPO + Tools** | **100.0%** (90/90) | 98.7% (148/150) | 100.0% | **100.0%** / 97.3% | Perfect held-out + EN OOD |
+| `Qwen3.5-4B` + **CE-LoRA + Tools** | **100.0%** (90/90) | **99.3%** (149/150) | **100.0%** | **100.0% / 98.7%** | Best overall end-to-end accuracy |
 
 ### Key Empirical Findings
 
-1. **Small fine-tuned 4B beats 9B zero-shot by +38.8 pp (and +54.4 pp with tools):**
-   - `Qwen3.5-4B + CE-LoRA` (`123.9 MB` adapter, `6.1 min` training, `10.8 GB` peak VRAM) jumps from `48.9% -> 84.4%` on `test_90` (McNemar `lora_only=35, base_only=3, p < 1e-6`) and `50.7% -> 72.0%` on external OOD `holdout_150` (McNemar `lora_only=40, base_only=8, p = 3e-6`).
-   - Verified `0 / 496` vision-branch LoRA tensors (`32,464,896 / 4,238,216,192 = 0.77%` trainable parameters, strictly language Gated DeltaNet + attention + MLP layers).
+1. **Controlled Ablation — Why Pure DFT (`arXiv:2508.05629`) Collapses on Structured JSON, and How Clamping Fixes It:**
+   - Holding every hyperparameter identical (`r=16, alpha=32, all-linear text-only, 0/496 vision tensors, bf16, 3 ep, lr=2e-4, seed=42`), replacing standard CE with pure Dynamic Fine-Tuning (`stop_grad(p_t) * CE_t`) caused `dev_ce` to diverge (`0.442 -> 0.8638`) and collapsed `missing_data` to `0/20 (0%)` on OOD while slightly improving `extractive_qa` (`39/40` vs `38/40`).
+   - **Root cause:** In compact JSON targets (`{"action": "ASK_FOR_DATA"}`), ~90% of tokens are high-probability syntax (`mean_p_t = 0.949`), whereas the 1–2 rare decision tokens (`ASK_FOR_DATA`, tool IDs) start with `p_t ~ 0.01–0.05`. Multiplying by `p_t` starves their gradient by `20x–100x`.
+   - **Validated one-line fix (`Clamped-DFT`, `clamp(p_t, min=0.25) * CE_t`):** Capping down-weighting at `4x` completely cured divergence (`dev_ce: 0.442 -> 0.1449`), restored `missing_data` from `0/20 -> 20/20 (100%)`, lifted raw OOD accuracy from `47.3% -> 72.7%` (+25.4 pp over pure DFT, +0.7 pp over CE, best raw RU OOD `72.0%`), and became the **only model to hit `40/40 (100.0%)` on OOD `extractive_qa`**.
 
-2. **Controlled Ablation — Why DFT (`arXiv:2508.05629`) Underperforms CE on Short Structured JSON:**
-   - Holding every hyperparameter identical (`r=16, alpha=32, all-linear, bf16, 3 ep, lr=2e-4, seed=42`), replacing standard CE with Dynamic Fine-Tuning (`stop_grad(p_t) * CE_t`) caused `dev_ce` to diverge (`0.442 -> 0.8638` vs CE's `0.442 -> 0.1393`) and collapsed `missing_data` accuracy to `0/20 (0%)` on OOD (`0/12` on `test_90`).
-   - **Root cause:** In compact JSON outputs (`{"action": "ASK_FOR_DATA"}`), ~90% of tokens are high-probability syntax (`mean_p_t = 0.949`), whereas the 1–2 rare decision tokens (`ASK_FOR_DATA`, tool IDs) start with low probability (`p_t ~ 0.01–0.05`). Weighting by `stop_grad(p_t)` starves gradients on these rare decision tokens by `20x–100x` while reinforcing the majority `ANSWER` mode — even though DFT slightly improved `extractive_qa` (`39/40` vs `38/40`).
+2. **RLVR / Dr. GRPO (`arXiv:2503.20783`) on Consumer 16 GB GPU:**
+   - Warm-starting from `CE-LoRA`, 2 RL epochs of Dr. GRPO (`G=4`, 512 verifiable rollouts, unbiased `r_i - mean(r)` advantage, constant length normalization, deterministic Python verifier reward) ran in `381s` using only **`9,351 MB` peak VRAM**.
+   - Improved raw OOD from `72.0% -> 72.7%` (best raw EN OOD `74.7%`), unlocked the first non-zero raw OOD `numeric` (`1/30`), and preserved `100%` on `missing_data`, `rule_interpretation`, and `tool_selection`.
 
-3. **2-Step Non-Oracular Tool Router Closes the Numeric Bottleneck (72.0% -> 99.3% OOD):**
-   - Raw `CE-LoRA` achieved `90.0%` (`108/120`) on non-numeric OOD tasks but `0/30 (0.0%)` on floating-point FAO-56 arithmetic (`gdd`, `vpd`, `et0`, `rain_deficit`).
-   - Using the **same loaded `Qwen3.5-4B` weights** with `peft_model.disable_adapter()` (zero extra VRAM), Step 1 inspects only the user question, context, and `inputs` (never benchmark categories) to emit `{"tool": "<name|NONE>"}`.
-   - Step 2 executes deterministic unit-validated Python calculators (`agro_tools.py`), failing closed to `{"action": "ASK_FOR_DATA"}` on missing fields or unsupported units (`°F`, `inch`), and falls back to the active LoRA adapter on `NONE`.
+3. **2-Step Non-Oracular Tool Router Closes the Numeric Bottleneck (`72.0% -> 99.3%` OOD):**
+   - Raw 4B models get `0–3%` on floating-point FAO-56 arithmetic (`gdd`, `vpd`, `et0`, `rain_deficit`).
+   - Using the **same loaded `Qwen3.5-4B` weights** with `peft_model.disable_adapter()` (zero extra VRAM), Step 1 inspects only question, context, and `inputs` (never benchmark categories) to emit `{"tool": "<name|NONE>"}`.
+   - Step 2 runs unit-validated Python calculators (`agro_tools.py`), failing closed to `{"action": "ASK_FOR_DATA"}` on missing fields or invalid units (`°F`, `inch`), and falls back to the active LoRA adapter on `NONE`.
 
 ![OOD Category Breakdown](assets/category_breakdown.svg)
 
 ## External OOD Holdout (`n=150`) by Category
 
-| Category (n) | Base `bf16` | `DFT-LoRA` | `CE-LoRA` | `CE-LoRA + Tools` |
-|---|---:|---:|---:|---:|
-| `extractive_qa` (40) | 95.0% (38/40) | **97.5%** (39/40) | 95.0% (38/40) | **97.5%** (39/40) |
-| `missing_data` (20) | 80.0% (16/20) | 0.0% (0/20) | **100.0%** (20/20) | **100.0%** (20/20) |
-| `rule_interpretation` (20) | 65.0% (13/20) | 50.0% (10/20) | **100.0%** (20/20) | **100.0%** (20/20) |
-| `tool_selection` (20) | 0.0% (0/20) | 60.0% (12/20) | **100.0%** (20/20) | **100.0%** (20/20) |
-| `compound_reasoning` (20) | 45.0% (9/20) | 50.0% (10/20) | 50.0% (10/20) | **100.0%** (20/20) |
-| `numeric` (30) | 0.0% (0/30) | 0.0% (0/30) | 0.0% (0/30) | **100.0%** (30/30) |
-| **Total (150)** | **50.7%** | **47.3%** | **72.0%** | **99.3%** |
+| Category (n) | Base `bf16` | `DFT` | `Clamped-DFT` | `CE` | `Dr. GRPO` | `CE + Tools` |
+|---|---:|---:|---:|---:|---:|---:|
+| `extractive_qa` (40) | 95.0% | 97.5% | **100.0%** (40/40) | 95.0% | 95.0% | 97.5% |
+| `missing_data` (20) | 80.0% | 0.0% | **100.0%** | **100.0%** | **100.0%** | **100.0%** |
+| `rule_interpretation` (20) | 65.0% | 50.0% | **100.0%** | **100.0%** | **100.0%** | **100.0%** |
+| `tool_selection` (20) | 0.0% | 60.0% | 90.0% | **100.0%** | **100.0%** | **100.0%** |
+| `compound_reasoning` (20) | 45.0% | 50.0% | 50.0% | 50.0% | 50.0% | **100.0%** |
+| `numeric` (30) | 0.0% | 0.0% | 3.3% | 0.0% | 3.3% | **100.0%** |
+| **Total (150)** | **50.7%** | **47.3%** | **72.7%** | **72.0%** | **72.7%** | **99.3%** |
 
 ## Repository Structure
 
 ```text
 agro-route-lora-lab/
-├── agro_tools.py                # Deterministic FAO-56 & compound calculators with strict unit validation
-├── exp_logger.py                # SQLite experiment ledger (runs, epoch_metrics, sample_predictions)
-├── tool_router_eval.py          # 2-step non-oracular tool router evaluation
-├── train_qwen35_4b_lora.py      # Qwen3.5-4B BF16 CE-LoRA training & test_90 eval
-├── train_qwen35_4b_dft.py       # Controlled DFT-SFT (arXiv:2508.05629) ablation + full eval
-├── eval_ood_holdout.py          # Paired external OOD holdout (n=150) evaluation
-├── train_and_eval_lora.py       # Shared prompt builder, strict JSON scorer, exact McNemar test
-├── eval_lmstudio_baseline.py    # OpenAI-compatible baseline evaluator
-├── run_llama_eval.py            # Local llama.cpp CUDA server runner
-├── configs/qwen35_4b_bf16.yaml  # Reproducible training & evaluation configuration
-├── data/sample.jsonl            # Minimal schema-valid sample covering all 6 categories
-├── tests/test_scorer_and_router.py  # Offline CPU unit tests (pytest)
-├── results/                     # Sanitized JSON reports for all benchmark runs
-├── assets/                      # Vector SVG charts generated directly from experiments.sqlite
-└── .github/workflows/           # CI (ruff + pytest), CodeQL, OpenSSF Scorecard
+├── agro_tools.py                  # Deterministic FAO-56 & compound calculators with strict unit validation
+├── exp_logger.py                  # SQLite experiment ledger (runs, epoch_metrics, sample_predictions)
+├── tool_router_eval.py            # 2-step non-oracular tool router evaluation
+├── train_qwen35_4b_lora.py        # Qwen3.5-4B BF16 CE-LoRA training & test_90 eval
+├── train_qwen35_4b_dft.py         # Controlled DFT-SFT (arXiv:2508.05629) ablation
+├── train_qwen35_4b_dft_clamped.py # Clamped-DFT (min_w=0.25) hypothesis test
+├── train_qwen35_4b_drgrpo.py      # RLVR Dr. GRPO (arXiv:2503.20783) post-training
+├── eval_ood_holdout.py            # Paired external OOD holdout (n=150) evaluation
+├── upload_to_hf.py                # One-command HuggingFace Hub adapter + Model Card uploader
+├── MODEL_CARD.md                  # Ready-to-publish HuggingFace Model Card
+├── configs/qwen35_4b_bf16.yaml    # Reproducible training & evaluation configuration
+├── data/sample.jsonl              # Minimal schema-valid sample covering all 6 categories
+├── tests/test_scorer_and_router.py # Offline CPU unit tests (pytest)
+├── results/                       # Sanitized JSON reports for all runs
+├── assets/                        # Vector SVG charts generated directly from experiments.sqlite
+└── .github/workflows/             # SHA-pinned CI (ruff + pytest), CodeQL, OpenSSF Scorecard
 ```
 
-## Quick Start (Offline CPU Tests & GPU Reproduction)
+## Quick Start
 
 ```bash
-# 1. Run offline CPU unit tests (no GPU or model weights required)
+# 1. Offline CPU tests (no GPU or model weights required)
 pip install -e ".[dev]"
 pytest -v
 
-# 2. Train BF16 CE-LoRA or DFT-LoRA on a 16 GB consumer GPU
+# 2. Reproduce SFT ablations & RLVR on a 16 GB consumer GPU
 export LORA_MODEL_PATH="Qwen/Qwen3.5-4B"
-python train_qwen35_4b_lora.py
-python train_qwen35_4b_dft.py
-
-# 3. Evaluate 2-step Tool Router on any trained adapter (logs to experiments.sqlite)
-python tool_router_eval.py \
-  --adapter-dir adapter_qwen35_4b \
-  --method ce_lora_tools \
-  --model-label "Qwen/Qwen3.5-4B + CE-LoRA + Tools" \
-  --run-prefix qwen35_4b_ce_lora_tools
+python train_qwen35_4b_lora.py         # CE-LoRA
+python train_qwen35_4b_dft.py          # Pure DFT-LoRA
+python train_qwen35_4b_dft_clamped.py  # Clamped-DFT (min_w=0.25)
+python train_qwen35_4b_drgrpo.py       # RLVR Dr. GRPO (warm-started from CE-LoRA)
 ```
-
-## Limitations & Scope
-- `train=180 / dev=90 / test=90` is a focused domain-adaptation benchmark; external `holdout_150` tests unseen phrasing and parameter ranges, not open-domain general knowledge.
-- The 2-step router currently dispatches to 5 domain-explicit calculators; arbitrary multi-step math outside these schemas would require a sandboxed Program-of-Thought executor.
-- `causal_conv1d` and `flash-linear-attention` were not installed on Windows CUDA (`PyTorch 2.14+cu130`), so Qwen3.5 Gated DeltaNet ran via the reference PyTorch fallback (~46–54 tok/s).
 
 ## License
 MIT — see [LICENSE](LICENSE).

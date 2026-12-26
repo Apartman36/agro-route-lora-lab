@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.3.0] - 2026-12-26
+### Added
+- **RLVR / Dr. GRPO Post-Training (`train_qwen35_4b_drgrpo.py`)**: Implemented Dr. GRPO (`arXiv:2503.20783`, unbiased advantage `r_i - mean(r)`, constant length normalization, PPO ratio clipping, deterministic Python verifier reward) warm-started from `CE-LoRA` (512 rollouts, `9.35 GB` peak VRAM). Raw OOD rose `72.0% -> 72.7%` (EN `74.7%`, first non-zero raw OOD numeric `1/30`, zero regression on `missing_data`/`rule_interpretation`/`tool_selection`); with Tool Router reached **100.0% `test_90` / 98.7% `ood_150`**.
+- **Clamped-DFT Hypothesis Validation (`train_qwen35_4b_dft_clamped.py`)**: Tested our mechanistic hypothesis from `v0.2.0` by floor-clamping DFT token weights at `clamp(p_t, min=0.25) * CE_t`. Completely cured DFT's divergence (`dev_ce` `0.8638 -> 0.1449`) and rare-token collapse (`missing_data` `0% -> 100%`), lifted raw OOD from `47.3% -> 72.7%` (+25.4 pp over pure DFT, +0.7 pp over CE, RU `72.0%`), and became the **only model to achieve 40/40 (100.0%) on OOD `extractive_qa`**.
+- **20-Run SQLite Ledger & Updated SVG Charts**: `experiments.sqlite` now tracks 20 benchmark runs, 1,860 per-sample prediction/tool traces, and 4 training curves.
+
 ## [0.2.0] - 2026-12-26
 ### Added
 - **2-Step Non-Oracular Tool Router (`tool_router_eval.py`, `agro_tools.py`)**: Base `Qwen3.5-4B` (adapter disabled, zero extra VRAM) routes structured-input queries to 5 deterministic FAO-56 / agrometeorological calculators (`gdd`, `vpd`, `et0`, `rain_deficit`, `heat_rain_alert`) with strict unit and physical-bound validation (fail-closed to `ASK_FOR_DATA`), falling back to the active LoRA adapter for all other queries.
