@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark traces, please cite it as below."
+title: "agro-route-lora-lab: Controlled Post-Training (CE, DFT, Clamped-DFT, Dr. GRPO) and Deterministic Tool Routing on Qwen3.5-4B"
+authors:
+  - family-names: Sarychev
+    given-names: Antonii
+    email: antonsarychev.2345@gmail.com
+    orcid: "https://orcid.org/0009-0006-3090-132X"
+repository-code: "https://github.com/Apartman36/agro-route-lora-lab"
+license: MIT
+version: "0.3.0"
+date-released: "2027-01-02"
+keywords:
+  - lora
+  - dft
+  - grpo
+  - structured-output
+  - tool-calling
+  - qwen
